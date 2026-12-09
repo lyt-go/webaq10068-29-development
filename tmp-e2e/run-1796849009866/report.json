@@ -1,0 +1,280 @@
+{
+  "runDir": "/workspace/tmp-e2e/run-1796849009866",
+  "results": [
+    {
+      "name": "120 条旧记录已播种",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台保留加号备用原字面值 +备用（id101）",
+      "ok": true,
+      "detail": "\"+备用\""
+    },
+    {
+      "name": "工作台保留带单引号原字面值 '+备用（id102）",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "表单登记带单引号标签后表格原字面值正确",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "localStorage 中登记值确为 '+备用",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "交回端 A 工作台 id7 原值为 +备用",
+      "ok": true,
+      "detail": "\"+备用\""
+    },
+    {
+      "name": "交回窗口统计三种标签形态",
+      "ok": true,
+      "detail": "本次将导出 3 条；其中普通文本 1、加号备用标签 2、带单引号标签 0。"
+    },
+    {
+      "name": "交回窗口下载实际 CSV（sink.csv）",
+      "ok": true,
+      "detail": "sink.csv,sink.attest.json"
+    },
+    {
+      "name": "交回窗口一同保存来源签认（sink.attest.json）",
+      "ok": true,
+      "detail": "sink.csv,sink.attest.json"
+    },
+    {
+      "name": "导出 CSV 带 UTF-8 BOM（旧清单方言）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "id7 旧 CSV 单元格为共同形态 \"'+备用\"",
+      "ok": true,
+      "detail": "\"\\\"'+备用\\\"\""
+    },
+    {
+      "name": "签认 SHA-256 与实际导出文件一致",
+      "ok": true,
+      "detail": "9ce84b767a49 vs 9ce84b767a49"
+    },
+    {
+      "name": "签认识别清单文件名与交回端 id7 原记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV 文件本身不含工作区标识字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "接收端 B 工作台 id7 原值为 '+备用（带真实单引号）",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "两边文件同一编号 id7 的单元格文本相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导入前接收区 id7 为 '+备用、共 2 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导入后清单单元格解析为折叠文本 '+备用",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "交回依据给出交回端真实原值 +备用",
+      "ok": true,
+      "detail": "\"+备用\""
+    },
+    {
+      "name": "接收区同编号原值显示为 '+备用",
+      "ok": true,
+      "detail": "\"'+备用\""
+    },
+    {
+      "name": "提交时已能查到交回签认（批次带 attestationId）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "此时还没有接收方复核（id7 review=none）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "此时没有已确认移交",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次导入不改写接收区原有记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未复核时汇集页续办被拒绝并引导复核",
+      "ok": true,
+      "detail": "编号 7 已有交回签认，但接收方尚未复核。请从「旧清单导入」打开原导入，查看交回依据以及交回端、接收区两个真实原值，完成复核后再从原事项续办。"
+    },
+    {
+      "name": "拦截后仍无接收记录、id7 仍 blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交回依据面板识别该签认编号",
+      "ok": true,
+      "detail": "ATT-20261209204333-hwuhmj"
+    },
+    {
+      "name": "交回依据 JSON 含清单校验和与 +备用 原记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "逐笔复核成功并开放首次移交",
+      "ok": true,
+      "detail": "编号 7 已完成原值复核，首次移交已开放。"
+    },
+    {
+      "name": "复核后 id7 状态 ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "复核后续办成功并生成接收记录",
+      "ok": true,
+      "detail": "编号 7 的源记录已续办完成，生成接收记录 RCV-20261209204336-v1pfu8；接收区原有登记未改动。"
+    },
+    {
+      "name": "恰好 1 笔接收记录且来源原值 +备用/接收原值 '+备用",
+      "ok": true,
+      "detail": "{\"receiptId\":\"RCV-20261209204336-v1pfu8\",\"batchId\":\"B-20261209204335-izshp7\",\"fileHash\":\"9ce84b767a497f0c7ae5ab17563224055248e5deed71ee01f4bcd0c2318098f6\",\"sourceFile\":\"sink.csv\",\"attestationId\":\"ATT-20261209204333-hwuhmj\",\"sourceLabel\":\"交回端工作台\",\"sourceRowId\":\"7\",\"sourceMarker\":\"+备用\",\"receiverMarker\":\"'+备用\",\"itemUid\":\"B-20261209204335-izshp7-r7\",\"confirmedAt\":\"2026-12-09T20:43:36.623Z\"}"
+    },
+    {
+      "name": "续办完成仍不改写接收区原有记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两个相同编号没有互相代办（接收区 id7 原值未被换成 +备用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重复提交同一文件不新增批次（仍 1 个批次）",
+      "ok": true,
+      "detail": "batches=1"
+    },
+    {
+      "name": "重复交回不生成第二笔已确认移交（仍 1 条回执）",
+      "ok": true,
+      "detail": "receipts=1"
+    },
+    {
+      "name": "按签认编号可查回 A 方完成的接收",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "name": "查回记录含来源文件与两个原值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "按来源原值 +备用 可查回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通文本清单导入后原值无折叠",
+      "ok": true,
+      "detail": "\"普通文本标签·北岭\""
+    },
+    {
+      "name": "普通文本件无需复核即可续办（无复核按钮）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通文本清单 3 笔全部续办完成",
+      "ok": true,
+      "detail": "plain receipts=3"
+    },
+    {
+      "name": "台账按来源 plain.csv 查回 3 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "静态相同单元格样例：CSV 单元格折叠为 '+备用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "静态样例签认真值为 +备用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "接收区同号原值仍为 '+备用（B 工作区）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "相同单元格清单 3 笔复核后续办完成",
+      "ok": true,
+      "detail": "collide receipts=3"
+    },
+    {
+      "name": "相同单元格 id7 回执记录两个原值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部交接后接收区原始登记仍未被改写",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无签认折叠件续办被拒（不能互相代办）",
+      "ok": true,
+      "detail": "编号 7 是旧 CSV 折叠单元格且没有匹配的来源签认，未取得明确源记录，不能由同编号的接收区记录代办。"
+    },
+    {
+      "name": "被拒后未新增回执",
+      "ok": true,
+      "detail": "receipts=7（预期 1+3+3=7）"
+    },
+    {
+      "name": "脚本 payload 作为纯文本原样展示",
+      "ok": true,
+      "detail": "\"<img src=x onerror=\\\"window.__xss=1\\\">\""
+    },
+    {
+      "name": "交接界面没有注入 img/script 元素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "没有触发任何浏览器对话框",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "全新工作区台账为空态（localStorage 按工作区隔离）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

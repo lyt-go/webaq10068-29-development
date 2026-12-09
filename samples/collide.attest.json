@@ -1,0 +1,65 @@
+{
+  "kind": "sink-source-attestation",
+  "version": 1,
+  "attestId": "ATT-SAMPLE-COLLIDE-0001",
+  "createdAt": "2026-12-09T08:00:00.000Z",
+  "sourceLabel": "交回端工作台（静态样例）",
+  "manifest": {
+    "filename": "collide.csv",
+    "sha256": "f768416347720d7326c2047796b7e67c978602a0c80e212cd44ca84ce4c3f742",
+    "bytes": 566,
+    "rowCount": 3,
+    "dialect": "legacy-csv-quote-prefix-v1"
+  },
+  "records": [
+    {
+      "id": "7",
+      "fields": {
+        "id": 7,
+        "汇点路径": "/sink/handback/0007",
+        "来源分支": "交回端一班",
+        "流经标记": "+备用",
+        "稿件标识": "HB-COLLIDE-007",
+        "经手编辑": "交回编辑A",
+        "登记日期": "2026-12-08",
+        "备注": "加号开头的备用标签（交回端真实原值）",
+        "status": "已确认"
+      },
+      "marker": "+备用",
+      "status": "已确认"
+    },
+    {
+      "id": "8",
+      "fields": {
+        "id": 8,
+        "汇点路径": "/sink/handback/0008",
+        "来源分支": "交回端一班",
+        "流经标记": "+备援-巡检",
+        "稿件标识": "HB-COLLIDE-008",
+        "经手编辑": "交回编辑A",
+        "登记日期": "2026-12-08",
+        "备注": "加号开头的备用标签",
+        "status": "待确认"
+      },
+      "marker": "+备援-巡检",
+      "status": "待确认"
+    },
+    {
+      "id": "9",
+      "fields": {
+        "id": 9,
+        "汇点路径": "/sink/handback/0009",
+        "来源分支": "交回端二班",
+        "流经标记": "交回端普通记录",
+        "稿件标识": "HB-COLLIDE-009",
+        "经手编辑": "周回",
+        "登记日期": "2026-12-08",
+        "备注": "普通文本",
+        "status": "草稿"
+      },
+      "marker": "交回端普通记录",
+      "status": "草稿"
+    }
+  ],
+  "note": "本签认与实际导出的 collide.csv 一同保存；id=7 的交回端原记录是 +备用，旧 CSV 单元格与带单引号的 +备用 相同。"
+}

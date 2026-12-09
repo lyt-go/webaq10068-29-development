@@ -70,6 +70,9 @@
       </tbody>
     </table></div>
 
+    <HandoverSection v-if="meta.key === 'sink'" />
+    <HandoverCenter v-if="meta.key === 'sink' && centerUi.open" />
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
@@ -94,7 +97,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 
 import {
   createEntry,
@@ -104,6 +107,11 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import HandoverSection from '@/sink/HandoverSection.vue'
+import { centerUi } from '@/sink/center-ui'
+
+// 旧清单导入/交回签认/台账代码只在打开交接窗口时加载，不计入首屏脚本预算。
+const HandoverCenter = defineAsyncComponent(() => import('@/sink/HandoverCenter.vue'))
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

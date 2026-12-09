@@ -86,26 +86,39 @@ export function resetModule(key: string): PageResult {
 
 function csvCell(value: unknown): string {
   let text = value === null || value === undefined ? '' : String(value)
+  // \u65E7 CSV \u65B9\u8A00\uFF1A\u5BF9 = + @ - \u5F00\u5934\u7684\u5355\u5143\u683C\u5148\u8865\u4E00\u4E2A\u524D\u5BFC\u5355\u5F15\u53F7\u518D\u6574\u4F53\u52A0\u5F15\u53F7\u3002
+  // \u6CE8\u610F\uFF1A\u8FD9\u4F1A\u8BA9\u300C+\u5907\u7528\u300D\u4E0E\u672C\u6765\u5C31\u4EE5\u5355\u5F15\u53F7\u5F00\u5934\u7684\u300C'+\u5907\u7528\u300D\u5E8F\u5217\u5316\u6210\u540C\u4E00\u5355\u5143\u683C\uFF0C
+  // \u8FD9\u662F\u65E7\u6E05\u5355\u7684\u65E2\u6709\u884C\u4E3A\uFF0C\u503C\u73ED\u9605\u8BFB\u4E0E\u4EA4\u56DE\u573A\u666F\u90FD\u4F9D\u8D56\u5B83\uFF0C\u4E0D\u8981\u5728\u8FD9\u91CC\u201C\u4FEE\u590D\u201D\u3002
   if (/^[=+@-]/.test(text)) text = `'${text}`
   return `"${text.replace(/"/g, '""')}"`
+}
+
+export function entriesCsv(
+  key: string,
+  rows: EntryRow[],
+): { filename: string; content: string } {
+  const meta = moduleMeta(key)
+  const header = ['id', ...meta.fields, 'status']
+  const lines = [header.map(csvCell).join(',')]
+  for (const row of rows) {
+    lines.push([row.id, ...meta.fields.map((field) => row[field] ?? ''), row.status].map(csvCell).join(','))
+  }
+  return { filename: `${meta.key}.csv`, content: `\uFEFF${lines.join('\n')}` }
 }
 
 export function exportEntries(
   key: string,
   filters: Record<string, string> = {},
 ): { filename: string; content: string } {
-  const meta = moduleMeta(key)
-  const header = ['id', ...meta.fields, 'status']
-  const lines = [header.map(csvCell).join(',')]
-  for (const row of filterRows(listRows(key), filters)) {
-    lines.push([row.id, ...meta.fields.map((field) => row[field] ?? ''), row.status].map(csvCell).join(','))
-  }
-  return { filename: `${meta.key}.csv`, content: `\uFEFF${lines.join('\n')}` }
+  return entriesCsv(key, filterRows(listRows(key), filters))
 }
 
-export function downloadEntries(key: string, filters: Record<string, string> = {}): void {
-  const { filename, content } = exportEntries(key, filters)
-  const blob = new Blob([content], { type: 'text/csv;charset=utf-8' })
+export function downloadTextFile(
+  filename: string,
+  content: string,
+  mime = 'text/plain;charset=utf-8',
+): void {
+  const blob = new Blob([content], { type: mime })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
@@ -114,6 +127,11 @@ export function downloadEntries(key: string, filters: Record<string, string> = {
   anchor.click()
   document.body.removeChild(anchor)
   URL.revokeObjectURL(url)
+}
+
+export function downloadEntries(key: string, filters: Record<string, string> = {}): void {
+  const { filename, content } = exportEntries(key, filters)
+  downloadTextFile(filename, content, 'text/csv;charset=utf-8')
 }
 
 export function loadOverview(): OverviewResult {

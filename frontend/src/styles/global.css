@@ -253,3 +253,91 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== 污点汇集：旧清单导入与移交续办 ===== */
+.handover-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 18px 0 8px;
+}
+.handover-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.handover-title h3 { margin: 0 0 6px; font-size: 17px; }
+.handover-title p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 760px; }
+.handover-actions { flex-wrap: wrap; }
+.handover-empty { border: 1px dashed var(--border); border-radius: 8px; padding: 18px; color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.7; }
+.handover-notice { font-size: 13px; line-height: 1.6; margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; }
+.notice-ok { color: #166534; background: #dcfce7; }
+.notice-err { color: #b42318; background: #fee4e2; }
+.muted-text { color: var(--muted); font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.literal {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  display: inline-block;
+  max-width: 100%;
+}
+.literal-source { background: #ecfdf3; border-color: #86efac; color: #14532d; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; line-height: 1.6; white-space: nowrap; }
+.badge.done { background: #dcfce7; color: #166534; }
+.badge.ready { background: #dbeafe; color: #1e40af; }
+.badge.blocked { background: #fef3c7; color: #92400e; }
+.badge.muted { background: #eef2f7; color: var(--muted); }
+.btn.small { min-height: auto; padding: 4px 10px; font-size: 12px; }
+.receipt-id { color: var(--muted); margin-top: 4px; }
+.handover-backdrop { z-index: 40; padding: 18px; }
+.handover-modal { width: min(1020px, 100%); padding: 0; display: flex; flex-direction: column; max-height: 92vh; }
+.handover-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px 0; }
+.handover-modal-head h3 { margin: 0; font-size: 18px; }
+.handover-tabs { display: flex; gap: 4px; flex-wrap: wrap; padding: 12px 20px 0; border-bottom: 1px solid var(--border); }
+.handover-tabs button {
+  border: none; background: none; padding: 9px 12px; cursor: pointer; font: inherit; font-size: 13px;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.handover-tabs button.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 700; }
+.handover-body { padding: 16px 20px 20px; overflow-y: auto; }
+.handover-hint { font-size: 13px; color: #43544c; line-height: 1.8; background: #f4f8f5; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; }
+.file-pick { display: flex; gap: 14px; flex-wrap: wrap; }
+.file-label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); flex: 1 1 320px; }
+.file-label input[type='file'] { font-size: 13px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.selected-file { font-size: 12px; color: var(--muted); margin: 10px 0; word-break: break-all; }
+.sample-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; margin: 6px 0 12px; }
+.raw-preview-wrap { margin: 8px 0; }
+.raw-preview {
+  max-height: 180px; overflow: auto; background: #1e293b; color: #dbeafe; border-radius: 8px;
+  padding: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all;
+}
+.handover-submit-row { margin-top: 12px; }
+.batch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.batch-card { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #fafcfb; flex-wrap: wrap; }
+.batch-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.batch-detail-head h4 { margin: 8px 0 4px; font-size: 17px; word-break: break-all; }
+.batch-detail-head p { margin: 4px 0; }
+.attestation-wrap { margin: 12px 0; }
+.attestation-summary { font-size: 13px; line-height: 1.8; }
+.attest-json { max-height: 300px; overflow: auto; background: #1e293b; color: #d7e3f4; padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+.compare-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.compare-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #fcfdfc; }
+.compare-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.compare-cell { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #f7faf8; min-width: 0; }
+.compare-cell > span:first-child { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.compare-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.ledger-filter-bar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+.ledger-filter-bar label { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.ledger-filter-bar input { padding: 8px; border: 1px solid #9eafa4; border-radius: 6px; font: inherit; }
+.handback-controls { display: flex; flex-direction: column; gap: 10px; }
+.handback-counts { font-size: 13px; color: #43544c; margin: 0; }
+@media (max-width: 720px) {
+  .handover-modal { max-height: 94vh; }
+  .handover-modal-head { padding: 12px 14px 0; }
+  .handover-tabs { padding: 10px 12px 0; }
+  .handover-body { padding: 12px 14px 16px; }
+}

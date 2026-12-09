@@ -1,45 +1,46 @@
-import * as filtr from './filtr'
-import * as domain from './domain'
-import * as script from './script'
-import * as csp from './csp'
-import * as violation from './violation'
-import * as inject from './inject'
-import * as sandbox from './sandbox'
-import * as iframe from './iframe'
-import * as cookie from './cookie'
-import * as redirect from './redirect'
-import * as form from './form'
-import * as storage from './storage'
-import * as worker from './worker'
-import * as evalDomain from './eval'
-import * as nav from './nav'
-import * as protoc from './protoc'
-import * as hash from './hash'
-import * as sink from './sink'
+import { moduleMeta } from '@/data/modules'
+import type { EntryRow } from '@/data/types'
 
-const DOMAINS = {
-  filtr,
-  domain,
-  script,
-  csp,
-  violation,
-  inject,
-  sandbox,
-  iframe,
-  cookie,
-  redirect,
-  form,
-  storage,
-  worker,
-  eval: evalDomain,
-  nav,
-  protoc,
-  hash,
-  sink,
+// 运行时领域适配器：字段、必填项、动作与流转目标的集中事实源是
+// src/data/modules.ts（各模块元数据），这里按同一套规则提供 validate / actionTarget。
+// src/domain/<模块>.ts 保留各模块更细的格式校验与快照规则，作为规则参考与类型检查对象；
+// 首屏（污点汇集）只需要必填校验与动作目标，走元数据适配器即可，避免把 18 个模块的
+// 规则实现全部打进首屏脚本。
+
+export interface DomainAdapter {
+  validate(values: Record<string, string>): string[]
+  actionTarget(action: string): string | undefined
+  domainSnapshot(rows: EntryRow[]): {
+    module: string
+    entity: string
+    artifact: string
+    count: number
+    abnormal: number
+    byStatus: Record<string, number>
+  }
 }
 
-export function domainFor(key: string) {
-  const domain = DOMAINS[key as keyof typeof DOMAINS]
-  if (!domain) throw new Error(`没有登记名为 ${key} 的本地领域模块`)
-  return domain
+export function domainFor(key: string): DomainAdapter {
+  const meta = moduleMeta(key)
+  return {
+    validate(values) {
+      // 与各 domain/<模块>.ts 的 REQUIRED_FIELDS 一致：前三个业务字段必填。
+      return meta.fields.slice(0, 3).filter((field) => !values[field]?.trim())
+    },
+    actionTarget(action) {
+      return meta.actionTargets[action]
+    },
+    domainSnapshot(rows) {
+      return {
+        module: meta.key,
+        entity: meta.entity,
+        artifact: `${meta.entity}状态记录`,
+        count: rows.length,
+        abnormal: rows.filter((row) => row.abnormal).length,
+        byStatus: Object.fromEntries(
+          meta.statuses.map((status) => [status, rows.filter((row) => row.status === status).length]),
+        ),
+      }
+    },
+  }
 }
